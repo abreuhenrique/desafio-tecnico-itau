@@ -15,6 +15,10 @@ public class TransacaoRepository {
         listaDeTransacoes.add(transacaoRequest);
     }
 
+    public List<TransacaoRequest> listarTransacoes() {
+        return listaDeTransacoes;
+    }
+
     //APAGAR ESSA LISTA DEPOIS DE 60s
     public void limparDados() {
 

@@ -1,28 +1,22 @@
-package dev.java10x.itauJava10x;
+package dev.java10x.itauJava10x.transacoes;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/transacao")
 public class TransacoesController {
 
     @Autowired
-    private TransacaoService transacaoService;
-
-    @Autowired TransacaoRepository transacaoRepository;
+    private TransacoesService transacaoService;
 
     @PostMapping
     public ResponseEntity adicionar(@RequestBody TransacaoRequest request) {
 
         try {
-            transacaoService.validarTransacao(request);
-            transacaoRepository.salvarDados(request);
+            transacaoService.adicionar(request);
             return ResponseEntity.status(HttpStatus.CREATED).build();
 
         } catch (IllegalArgumentException exception) {
@@ -31,5 +25,11 @@ public class TransacoesController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
 
+    }
+
+    @DeleteMapping
+    public ResponseEntity deletar() {
+        transacaoService.deletar();
+        return ResponseEntity.status(HttpStatus.OK).build();
     }
 }

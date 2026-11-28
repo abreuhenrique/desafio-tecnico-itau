@@ -11,7 +11,6 @@ import java.time.OffsetDateTime;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Transacao {
-
     private BigDecimal valor;
     private OffsetDateTime dataHora;
 }
