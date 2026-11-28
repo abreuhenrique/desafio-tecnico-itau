@@ -13,11 +13,11 @@ public class TransacaoService {
     public void validarTransacao(TransacaoRequest request) {
 
         if (request.getValor() == null) {
-            throw new IllegalArgumentException("Erro: Valor não informado.");
+            throw new RuntimeException("Erro: Valor não informado.");
         }
 
         if (request.getDataHora() == null) {
-            throw new IllegalArgumentException("Erro: Data e Hora não informados");
+            throw new RuntimeException("Erro: Data e Hora não informados");
         }
 
         if (request.getValor().compareTo(BigDecimal.ZERO) < 0) {

@@ -15,15 +15,20 @@ public class TransacoesController {
     @Autowired
     private TransacaoService transacaoService;
 
+    @Autowired TransacaoRepository transacaoRepository;
+
     @PostMapping
     public ResponseEntity adicionar(@RequestBody TransacaoRequest request) {
 
         try {
             transacaoService.validarTransacao(request);
+            transacaoRepository.salvarDados(request);
             return ResponseEntity.status(HttpStatus.CREATED).build();
 
         } catch (IllegalArgumentException exception) {
             return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).build();
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
 
     }
