@@ -19,7 +19,7 @@ public class TransacoesService {
     }
 
     public void deletar() {
-        transacaoRepository.limparDados();
+        transacaoRepository.deletarDados();
     }
 
     public void validarTransacao(TransacaoRequest request) {
