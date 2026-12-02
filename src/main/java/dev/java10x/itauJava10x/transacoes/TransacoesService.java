@@ -18,7 +18,7 @@ public class TransacoesService {
 
         log.info("Validando a transação...");
         validarTransacao(request);
-        log.info("Salvando transação no Banco de Dados em memória");
+        log.info("Salvando transação no Banco de Dados em memória - Valor: {} Data: {}", request.getValor(), request.getDataHora());
         transacaoRepository.salvarDados(request);
         return request;
     }
@@ -31,7 +31,7 @@ public class TransacoesService {
 
         if (request.getValor() == null) {
             log.error("Erro de validação: valor não informado");
-            throw new RuntimeException("Erro: Valor não informado.");
+            throw new IllegalArgumentException("Erro: Valor não informado.");
         }
 
         if (request.getDataHora() == null) {
