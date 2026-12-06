@@ -1,16 +1,17 @@
-package dev.java10x.itauJava10x.transacoes;
+package dev.java10x.itauJava10x.transacao;
 
-import lombok.AllArgsConstructor;
-import lombok.Data;
-import lombok.NoArgsConstructor;
+import lombok.*;
 
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
-@Data
 @NoArgsConstructor
 @AllArgsConstructor
+@Getter
+@Setter
 public class Transacao {
+
     private BigDecimal valor;
     private OffsetDateTime dataHora;
+
 }
