@@ -60,12 +60,6 @@ Após fazer o build, você pode executar o JAR diretamente:
 java -jar target/itauJava10x-0.0.1-SNAPSHOT.jar
 ```
 
-### Opção 3: Executando a classe principal
-
-```bash
-./mvnw exec:java -Dexec.mainClass="dev.java10x.itauJava10x.ItauJava10xApplication"
-```
-
 ### Verificando se a aplicação está rodando
 
 A aplicação estará disponível em:
