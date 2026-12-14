@@ -1,5 +1,6 @@
 package dev.java10x.itauJava10x.transacao;
 
+import dev.java10x.itauJava10x.Docs.TransacaoControllerDoc;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -9,7 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("transacao")
-public class TransacaoController {
+public class TransacaoController implements TransacaoControllerDoc {
 
     @Autowired
     private TransacaoService transacaoService;
